@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Մաքսազերծում Հայաստանում</title>
+    <link rel="stylesheet" href="carprice.css">
+</head>
+<body>
+
+    <div class="box">
+        <h2>Մաքսազերծում Հայաստանում (AMD)</h2>
+        <p class="subtitle">Հաշվարկ ըստ ԵԱՏՄ արժեքային տոկոսադրույքների</p>
+
+        <div class="row">
+            <div class="col">
+                <label>Ավտոմեքենայի գինը աճուրդում ($)</label>
+                <input type="number" id="priceUsd" value="4000">
+            </div>
+            <div class="col">
+                <label>Տեղափոխում / Առաքում ($)</label>
+                <input type="number" id="shippingUsd" value="300">
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col">
+                <label>Շարժիչի ծավալ (սմ³)</label>
+                <input type="number" id="volume" value="2000">
+            </div>
+            <div class="col">
+                <label>Մեքենայի տարիքը</label>
+                <div class="select-wrapper">
+                    <select id="age">
+                        <option value="3_5" selected>3 - 5 տարեկան</option>
+                        <option value="5_plus">5 տարեկանից բարձր</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <button onclick="calcArmenia()">Հաշվարկել մեքենան «պատրաստի վիճակում»</button>
+
+        <div class="result" id="resultBox">
+            <div class="res-row"><span>ՊԵԿ գնահատում (Մաքսային արժեք):</span><span id="resCustomsValue">0 ֏</span></div>
+            <div class="res-row"><span>Մաքսատուրք (15%):</span><span id="resDuty">0 ֏</span></div>
+            <div class="res-row"><span>ԱԱՀ (20% Մաքսային արժեքից + Մաքսատուրքից):</span><span id="resVat">0 ֏</span></div>
+            <div class="res-row"><span>Բնապահպանական հարկ (2%):</span><span id="resEco">0 ֏</span></div>
+            <div class="res-row"><span>Բրոկերական ծառայություններ և ձևաթղթեր:</span><span id="resFee">0 ֏</span></div>
+            
+            <div class="divider"></div>
+            <div class="res-row highlight"><span>Մաքուր մաքսազերծում (հարկեր):</span><span id="resTaxOnly">0 ֏</span></div>
+            <div class="divider"></div>
+            
+            <div class="total-container">
+                <div class="total-title">ԸՆԴՀԱՆՈՒՐ ՄԵՔԵՆԱՆ «ՊԱՏՐԱՍՏԻ ՎԻՃԱԿՈՒՄ»:</div>
+                <div class="total-amd" id="resTotal">0 ֏</div>
+                <div class="total-usd" id="resTotalUsd">$0</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="carprice.js"></script>
+</body>
+</html>
